@@ -21,6 +21,11 @@ $('#hongguo-prev').onclick=()=>loadHongguo(Math.max(1,hongguoPage-1));
 $('#hongguo-next').onclick=()=>loadHongguo(Math.min(hongguoPages,hongguoPage+1));
 $('#hongguo-search').onsubmit=e=>{e.preventDefault();hongguoQuery=$('#hongguo-query').value.trim();loadHongguo(1);};
 $('#hongguo-reset').onclick=()=>{hongguoQuery='';$('#hongguo-query').value='';loadHongguo(1);};
+$('#hongguo-web').onclick=async()=>{
+ const query=$('#hongguo-query').value.trim()||hongguoQuery;
+ if(!query){$('#hongguo-status').textContent='请先输入搜索词，再打开官网搜索页';$('#hongguo-query').focus();return}
+ try{await call('hongguo-search-page',query);}catch(e){$('#hongguo-status').textContent=e.message}
+};
 function hongguoSearchNodes(items){
  return items.map(item=>{
   const card=button('',async()=>{try{await call('hongguo-play',item.id);}catch(e){status(e.message);}});card.className='card';
@@ -45,7 +50,7 @@ load=async function(){
   const section=document.createElement('section'),heading=document.createElement('h2'),track=document.createElement('div');
   heading.textContent=name;track.className='shelf-track';track.textContent='正在搜索…';section.append(heading,track);grid.append(section);
   try{const data=await fetchData();if(ticket!==serial)return;pages=Math.max(pages,pageCount(data));const cards=nodes(data);track.replaceChildren(...cards);if(!cards.length)track.textContent='本来源暂无匹配内容';}
-  catch(e){if(ticket!==serial)return;errors++;track.textContent=name+'读取失败：'+e.message;}
+  catch(e){if(ticket!==serial)return;errors++;track.textContent=name+'读取失败：'+e.message;if(name==='红果漫剧')track.append(button('打开官网搜索页',()=>call('hongguo-search-page',query).catch(err=>status(err.message))));}
  }));
  if(ticket!==serial)return;state.pages=pages;$('#page').textContent=page+' / '+pages;
  $('#prev').disabled=page<=1;$('#next').disabled=page>=pages;
