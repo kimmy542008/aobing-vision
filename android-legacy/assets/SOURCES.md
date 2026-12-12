@@ -1,7 +1,7 @@
 # 内置直播列表来源
 
 频道地址来源：IPTV-org 公开频道列表 https://github.com/iptv-org/iptv
-列表地址：https://iptv-org.github.io/iptv/countries/cn.m3u
+列表地址：https://iptv-org.github.io/iptv/countries/cn.m3u，国内访问优先使用镜像 https://cdn.jsdelivr.net/gh/iptv-org/iptv@gh-pages/countries/cn.m3u
 快照日期：2026-10-29（Asia/Shanghai）。
 
 live-snapshot.m3u 是默认央视精选，包括 CCTV-1、2、8、13、14、17；六条流在开发机网络上经 ffprobe 检出 H.264 / AAC，其中 1、13、17 为 1920x1080，2、8、14 为 1280x720，仍需在用户机顶盒及网络下实际验证。

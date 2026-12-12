@@ -18,21 +18,21 @@
     },
     {
       "name": "在线已清理频道清单",
-      "url": "https://raw.githubusercontent.com/kimmy542008/aobing-vision/main/android/resources/app/src/main/assets/aobing/live-global.m3u",
+      "url": "https://cdn.jsdelivr.net/gh/kimmy542008/aobing-vision@main/android/resources/app/src/main/assets/aobing/live-global.m3u",
       "timeZone": "Asia/Shanghai",
       "boot": false
     },
     {
       "name": "IPTV-org · 香港",
-      "url": "https://iptv-org.github.io/iptv/countries/hk.m3u"
+      "url": "https://cdn.jsdelivr.net/gh/iptv-org/iptv@gh-pages/countries/hk.m3u"
     },
     {
       "name": "IPTV-org · 台湾",
-      "url": "https://iptv-org.github.io/iptv/countries/tw.m3u"
+      "url": "https://cdn.jsdelivr.net/gh/iptv-org/iptv@gh-pages/countries/tw.m3u"
     },
     {
       "name": "IPTV-org · 体育",
-      "url": "https://iptv-org.github.io/iptv/categories/sports.m3u"
+      "url": "https://cdn.jsdelivr.net/gh/iptv-org/iptv@gh-pages/categories/sports.m3u"
     }
   ]
 }

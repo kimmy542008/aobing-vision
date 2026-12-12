@@ -21,7 +21,7 @@ for block in re.split(r'(?=^#EXTINF:)', official, flags=re.M):
 playlist = '#EXTM3U\n' + ''.join(
     f'#EXTINF:-1 group-title="{row["category"]}",{row["name"]}\n{row["url"]}\n' for row in rows)
 (root/'desktop/assets/live.m3u').write_text(playlist,encoding='utf-8')
-clean_url = 'https://raw.githubusercontent.com/kimmy542008/aobing-vision/main/android/resources/app/src/main/assets/aobing/live-global.m3u'
+clean_url = 'https://cdn.jsdelivr.net/gh/kimmy542008/aobing-vision@main/android/resources/app/src/main/assets/aobing/live-global.m3u'
 for path in (android/'live-config.json', android/'vod.json'):
     config = json.loads(path.read_text(encoding='utf-8-sig'))
     for live in config['lives']:

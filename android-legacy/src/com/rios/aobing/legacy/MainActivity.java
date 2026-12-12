@@ -17,7 +17,7 @@ import java.util.concurrent.*;
 
 /** Standalone API19 edition; no AndroidX, Media3, WebView or native ABI dependencies. */
 public class MainActivity extends Activity {
-    static final String VERSION="0.4.15";
+    static final String VERSION="0.4.17";
     JSONObject channelLogos=new JSONObject();
     final ExecutorService executor=Executors.newSingleThreadExecutor();
     final ArrayList<Entry> channels=new ArrayList<Entry>();
@@ -292,7 +292,14 @@ public class MainActivity extends Activity {
             String custom=subscription.isEmpty()?setting("live","").trim():subscription;
             if(custom.isEmpty()){
                 for(String name:new String[]{"live-snapshot.m3u","live-global.m3u","live-candidates.m3u"})values.addAll(parseLive(asset(name)));
-            }else values=parseLive(Net.text(custom));
+            }else{
+                Exception last=null;String body=null;
+                for(String candidate:custom.split("\\|\\|")){
+                    try{body=Net.text(candidate.trim());break;}catch(Exception e){last=e;}
+                }
+                if(body==null)throw last!=null?last:new IOException("没有可用的直播列表地址");
+                values=parseLive(body);
+            }
             final ArrayList<Entry> result=new ArrayList<Entry>();HashSet<String> urls=new HashSet<String>();
             for(Entry e:values)if(urls.add(e.url))result.add(e);
             runOnUiThread(new Runnable(){public void run(){if(ticket!=requestId||isFinishing())return;channels.clear();channels.addAll(result);filterLive();}});
@@ -300,8 +307,8 @@ public class MainActivity extends Activity {
     }
     void chooseLiveSubscription(){
         final String[] names={"默认 / 自定义","中国频道","香港频道","台湾频道","体育频道"};
-        final String base="https://iptv-org.github.io/iptv/";
-        final String[] urls={"","https://raw.githubusercontent.com/kimmy542008/aobing-vision/main/android-legacy/assets/live-global.m3u",base+"countries/hk.m3u",base+"countries/tw.m3u",base+"categories/sports.m3u"};
+        final String mirror="https://cdn.jsdelivr.net/gh/iptv-org/iptv@gh-pages/",base="https://iptv-org.github.io/iptv/";
+        final String[] urls={"","https://cdn.jsdelivr.net/gh/kimmy542008/aobing-vision@main/android-legacy/assets/live-global.m3u||https://raw.githubusercontent.com/kimmy542008/aobing-vision/main/android-legacy/assets/live-global.m3u",mirror+"countries/hk.m3u||"+base+"countries/hk.m3u",mirror+"countries/tw.m3u||"+base+"countries/tw.m3u",mirror+"categories/sports.m3u||"+base+"categories/sports.m3u"};
         new AlertDialog.Builder(new android.view.ContextThemeWrapper(this,android.R.style.Theme_Holo_Dialog)).setTitle("切换直播源").setItems(names,new DialogInterface.OnClickListener(){public void onClick(DialogInterface dialog,int index){
             liveSubscription=urls[index];
             group="全部";

@@ -18,7 +18,7 @@
     },
     {
       "name": "IPTV-org · 在线中国频道列表",
-      "url": "https://iptv-org.github.io/iptv/countries/cn.m3u",
+      "url": "https://cdn.jsdelivr.net/gh/iptv-org/iptv@gh-pages/countries/cn.m3u",
       "timeZone": "Asia/Shanghai",
       "boot": false
     }

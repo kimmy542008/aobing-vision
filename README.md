@@ -12,10 +12,10 @@ Windows 与 Intel Mac 影视直播播放器：电影电视剧分类、片名搜�
 |---|---|---|
 | Windows 10/11 x64 | 0.2.13 | 便携 EXE；新增本机片单缓存与国内可达的直播源 CDN，弱网时先显示上次内容再后台刷新 |
 | Intel Mac x86_64 | 0.2.13 | macOS 13+；测试版，未经过用户 Intel Mac 实机播放验证；没有 Apple Developer ID 签名或公证 |
-| Android TV / Android 9.0 | 0.4.16 | ARM32、ARM64、双ARM架构独立APK，v1/v2签名；待用户机顶盒验证，见 [安卓说明](android/README.md) |
-| Android 手机 / 平板 | 0.4.16 | [触屏版 APK](https://github.com/kimmy542008/aobing-vision/releases/download/android-v0.4.16/AobingTV-Mobile-Universal-v0.4.16.apk)，ARM32/ARM64，支持系统软键盘，可与电视版并存 |
+| Android TV / Android 9.0 | 0.4.17 | ARM32、ARM64、双ARM架构独立APK，v1/v2签名；待用户机顶盒验证，见 [安卓说明](android/README.md) |
+| Android 手机 / 平板 | 0.4.17 | [触屏版 APK](https://github.com/kimmy542008/aobing-vision/releases/download/android-v0.4.17/AobingTV-Mobile-Universal-v0.4.17.apk)，ARM32/ARM64，支持系统软键盘，可与电视版并存 |
 | Nintendo Switch 自制软件 | 0.1.0 | [开发说明](switch/README.md)，NRO 原型、软件解码，未真机验证 |
-| 志高 A10 / API19 老盒子 | 0.4.14 | [API19兼容版下载](https://github.com/kimmy542008/aobing-vision/releases/tag/android-api19-v0.4.14)，使用系统播放器；Android4.4模拟器安装启动通过，用户盒子待验证，见 [兼容版说明](android-legacy/README.md) |
+| 志高 A10 / API19 老盒子 | 0.4.17 | [API19兼容版下载](https://github.com/kimmy542008/aobing-vision/releases/tag/android-api19-v0.4.17)，使用系统播放器；Android4.4模拟器安装启动通过，用户盒子待验证，见 [兼容版说明](android-legacy/README.md) |
 
 志高A10用户设备检测显示版本字符串9.0、实际SDK/API19，原0.3/0.4包要求API21，不能用于此设备。此类盒子请按API选择兼容版，不能仅依据设置页面的Android版本名称。
 
@@ -55,7 +55,7 @@ Mac 构建脚本仅对本应用执行 ad-hoc 签名，不会关闭 Gatekeeper �
 原创桌面代码采用 MIT；Android 蜂蜜衍生版本采用 GPL-3.0，见 `android/LICENSE-GPL-3.0.md`，完整对应源码随安卓Release附带。第三方版权及许可分别保留。Electron/Chromium 许可证随官方运行时附带，hls.js 使用 Apache-2.0，见 `desktop/vendor/HLS-LICENSE`。频道索引来自 [IPTV-org](https://github.com/iptv-org/iptv)，项目不托管节目视频。用户提供的图标在显示与打包时等比缩放。
 
 应用在本机保存收藏、历史和源配置；片名搜索和播放请求会发送到用户所选的第三方源。
-桌面 0.2.13 可在直播页切换默认、中国、香港、台湾和体育清单，清单优先走 jsDelivr CDN，避免 raw.githubusercontent 在国内超时。同一清单中能识别出的同频道备用线路，可在播放器右上方手动选择。
+桌面 0.2.13 可在直播页切换默认、中国、香港、台湾和体育清单，清单优先走 jsDelivr CDN，避免 raw.githubusercontent 在国内超时。同一清单中能识别出的同频道备用线路，可在播放器右上方手动选择。安卓 0.4.17 与 API19 0.4.17 同步改用 jsDelivr 镜像并保留原地址兜底，台标也改走镜像。
 电视全屏点播时按下键打开底部选集，关闭面板后用左右键调整进度。桌面选集在视频下方。
 iPhone/iPad 0.1.0 原生工程见 ios 目录，当前为模拟器构建验证版，设备安装需要苹果签名。
 
